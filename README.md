@@ -116,3 +116,14 @@ Field Test 34: successful completion of Chapters 1–4 shows Play Next Chapter b
 Field Test 35: landscape touch viewports use a viewport-height cabinet with aiming/flight controls on the left, FIRE and COVER/DUCK/ROCKET on the right, and a compact toolbar below. The field retains its 960:600 proportions and fits the remaining space rather than overflowing below the phone screen. Dynamic viewport sizing and safe-area padding account for browser chrome and notches; the same layout works inside fullscreen. Briefings/reports can scroll inside the field without moving controls off-screen. Portrait and desktop page layouts remain unchanged.
 
 Field Test 36: music gain is reduced from .28 to .12, ducking to .035 during dialogue. Streamed music now passes through a Web Audio gain node so volume control does not depend on the phone’s media-element volume support. Touch sliders explicitly track the aiming pointer independently of FIRE/COVER, use window drag/end listeners as a capture fallback, and recover on cancellation, lost capture, pause, restart or a fresh press. The helicopter pad also releases stale capture when its controls reset.
+
+## itch.io native browser distribution (pilot)
+
+To produce the upload archive using the same source as the Arcade:
+
+1. Run `npm ci`, `npm test`, and `npm run build` using Node 22.18+ or 24.
+2. Run `python3 scripts/package-itch.py`. The script ZIPs only the fresh `dist/index.html` and `dist/assets/`, checks the itch.io size and file-count limits and known folder-navigation pitfalls, and verifies ZIP integrity.
+3. Alternatively download the `operation-bring-them-home-itch` artifact from the **Package itch.io HTML5** GitHub Actions workflow, and extract the inner upload ZIP. It is not deployed automatically. The CI workflow runs on relevant pull requests and can be started manually after merging.
+4. Upload that ZIP to an itch.io HTML project in draft, mark it as playable in the browser, and test every chapter, victory-to-next-chapter and New Game progression, both control modes, sound, and fullscreen before making it public. The explicit relative index.html links support subdirectory hosting.
+
+The developer has reported having verbal permission to use the existing retro scream; written documentation was not independently verified. No sample changes are included in this pilot.
