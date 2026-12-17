@@ -1,0 +1,35 @@
+name: Package itch.io HTML5
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'scripts/**'
+      - 'package*.json'
+      - 'vite.config.js'
+      - 'tsconfig*.json'
+      - 'tests/**'
+      - '.github/workflows/itchio-package.yml'
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: python3 scripts/package-itch.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: operation-bring-them-home-itch
+          path: artifacts/operation-bring-them-home-itch.zip
+          if-no-files-found: error
+          retention-days: 7
