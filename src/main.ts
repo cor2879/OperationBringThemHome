@@ -431,8 +431,8 @@ if(typeof Phaser==='undefined'){
 }
 overlay.addEventListener('click',e=>{
   const id=(e.target as HTMLElement).id;
-  if(id==='next-chapter'&&scene.mission.state==='won'&&nextChapter){stopVoice();stopScream();location.assign('./?chapter='+nextChapter);return;}
-  if(id==='new-game'){stopVoice();stopScream();location.assign('./?newgame=1');return;}
+  if(id==='next-chapter'&&scene.mission.state==='won'&&nextChapter){stopVoice();stopScream();location.assign('./index.html?chapter='+nextChapter);return;}
+  if(id==='new-game'){stopVoice();stopScream();location.assign('./index.html?newgame=1');return;}
   if(id==='begin'||id==='restart')scene.start();if(id==='resume')scene.setPause(false);
 });
 const controlKeys=new Set(['KeyW','KeyS','ArrowUp','ArrowDown','KeyA','KeyD','ArrowLeft','ArrowRight','Space','KeyC','KeyR','KeyX','KeyP','Escape','Enter']);
